@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClaimPro - Claim Processing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">📋 ClaimPro</div>
+        <nav>
+            <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
+            <a href="#file-claim" class="nav-link">📝 File Claim</a>
+            <a href="#claims" class="nav-link">📁 All Claims</a>
+            <a href="#review" class="nav-link">🔍 Review Claims</a>
+            <a href="#settlement" class="nav-link">💰 Settlement</a>
+            <a href="#documents" class="nav-link">📄 Documents</a>
+            <a href="#reports" class="nav-link">📊 Reports</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>ClaimPro</h1>
+                <p>Insurance Claim Processing System</p>
+            </div>
+            <div class="profile">👤 Admin</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+            <h2>Dashboard Overview</h2>
+            <p class="section-description">Monitor your insurance claims.</p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Claims</h3>
+                    <h1 id="totalClaims">0</h1>
+                    <p>All registered claims</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Claims</h3>
+                    <h1 id="pendingClaims">0</h1>
+                    <p>Awaiting action</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Approved Claims</h3>
+                    <h1 id="approvedClaims">0</h1>
+                    <p>Approved for payment</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Rejected Claims</h3>
+                    <h1 id="rejectedClaims">0</h1>
+                    <p>Rejected claims</p>
+                </div>
+            </div>
+
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+                <button type="button" data-go="file-claim">+ File New Claim</button>
+                <button type="button" data-go="claims">View All Claims</button>
+                <button type="button" data-go="review">Review Claims</button>
+                <button type="button" data-go="settlement">Process Settlement</button>
+            </div>
+
+            <h2>Recent Claims</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Claim Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentClaimsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FILE CLAIM -->
+        <section id="file-claim" class="page-section">
+            <h2>File a New Claim</h2>
+            <p class="section-description">Enter the claimant and incident details.</p>
+
+            <div class="form-container">
+                <form id="claimForm">
+
+                    <div class="form-group">
+                        <label for="claimantName">Claimant Name</label>
+                        <input type="text" id="claimantName"
+                               placeholder="Enter claimant name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="policyNumber">Policy Number</label>
+                        <input type="text" id="policyNumber"
+                               placeholder="Enter policy number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="claimType">Claim Type</label>
+                        <select id="claimType" required>
+                            <option value="">Select claim type</option>
+                            <option value="Health">Health</option>
+                            <option value="Auto">Auto</option>
+                            <option value="Life">Life</option>
+                            <option value="Property">Property</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incidentDate">Incident Date</label>
+                        <input type="date" id="incidentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="claimAmount">Claim Amount (₹)</label>
+                        <input type="number" id="claimAmount"
+                               min="1" step="0.01"
+                               placeholder="Enter claim amount" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Incident Description</label>
+                        <textarea id="description" rows="4"
+                                  placeholder="Describe the incident" required></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Submit Claim</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CLAIMS LIST -->
+        <section id="claims" class="page-section">
+            <h2>All Insurance Claims</h2>
+            <p class="section-description">Search and filter submitted claims.</p>
+
+            <div class="filter-container">
+                <input type="search" id="searchClaim"
+                       placeholder="Search by claimant or claim ID">
+
+                <select id="filterStatus">
+                    <option value="All">All Statuses</option>
+                    <option value="Filed">Filed</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Settled">Settled</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Policy Number</th>
+                            <th>Claim Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="claimsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REVIEW CLAIMS -->
+        <section id="review" class="page-section">
+            <h2>Claim Review & Approval</h2>
+            <p class="section-description">
+                Review claims, update their status and add comments.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Claim Type</th>
+                            <th>Claim Amount</th>
+                            <th>Status</th>
+                            <th>Review Comment</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SETTLEMENT -->
+        <section id="settlement" class="page-section">
+            <h2>Settlement Processing</h2>
+            <p class="section-description">Process payments for approved claims.</p>
+
+            <h3>Approved Claims – Ready for Settlement</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Approved Amount</th>
+                            <th>Settlement Amount</th>
+                            <th>Payment Method</th>
+                            <th>Transaction ID</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="settlementTableBody"></tbody>
+                </table>
+            </div>
+
+            <h3 class="subheading">Settlement History</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Paid Amount</th>
+                            <th>Payment Method</th>
+                            <th>Transaction ID</th>
+                            <th>Settlement Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="settlementHistoryBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DOCUMENT MANAGEMENT -->
+        <section id="documents" class="page-section">
+            <h2>Document Management</h2>
+            <p class="section-description">Upload and manage claim-related documents.</p>
+
+            <div class="form-container">
+                <h3>Upload Document</h3>
+
+                <form id="documentForm">
+                    <label for="documentClaim">Select Claim</label>
+                    <select id="documentClaim" required>
+                        <option value="">Select Claim ID</option>
+                    </select>
+
+                    <label for="documentName">Document Name</label>
+                    <input type="text" id="documentName"
+                           placeholder="Enter document name" required>
+
+                    <label for="documentFile">Choose File</label>
+                    <input type="file" id="documentFile"
+                           accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required>
+
+                    <button type="submit">Upload Document</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Uploaded Documents</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Document Name</th>
+                            <th>File Name</th>
+                            <th>Upload Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page-section">
+            <h2>Reports and Analytics</h2>
+            <p class="section-description">View claim statistics and financial reports.</p>
+
+            <div class="report-cards">
+                <div class="report-card">
+                    <h3>Total Claims</h3>
+                    <h2 id="reportTotalClaims">0</h2>
+                </div>
+
+                <div class="report-card">
+                    <h3>Total Claimed Amount</h3>
+                    <h2 id="reportClaimedAmount">₹0</h2>
+                </div>
+
+                <div class="report-card">
+                    <h3>Total Settled Amount</h3>
+                    <h2 id="reportSettledAmount">₹0</h2>
+                </div>
+            </div>
+
+            <div class="report-charts">
+                <div class="chart-container">
+                    <h3>Claims by Status</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Claims by Type</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+
+            <button type="button" id="exportReportBtn">
+                Download CSV Report
+            </button>
+        </section>
+
+    </main>
+</div>
+
+<!-- Chart.js library must load before script.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
